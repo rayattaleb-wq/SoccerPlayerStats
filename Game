@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayane's Soccer Stats</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+        color: #fff;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        text-align: center;
+        padding: 30px 0;
+        background-color: #1a1a1a;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    }
+    header h1 {
+        font-size: 3em;
+        color: #ff4757;
+        margin: 0;
+        text-shadow: 2px 2px #000;
+    }
+    .container {
+        max-width: 1000px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+    .player-card {
+        background-color: rgba(255,255,255,0.05);
+        border: 2px solid #ff6b81;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .player-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px #ff6b81;
+    }
+    h2 {
+        color: #ffa502;
+        margin-bottom: 10px;
+    }
+    .stats {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    .stat {
+        background-color: rgba(0,0,0,0.3);
+        border-radius: 8px;
+        padding: 10px 20px;
+        margin: 10px;
+        flex: 1 1 120px;
+        text-align: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        font-size: 1.2em;
+    }
+    footer {
+        text-align: center;
+        padding: 20px 0;
+        background-color: #111;
+        margin-top: 40px;
+        font-size: 0.9em;
+    }
+    .form {
+        background-color: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    .form input {
+        padding: 8px;
+        margin: 5px;
+        border-radius: 5px;
+        border: none;
+        width: 100px;
+        text-align: center;
+    }
+    .form button {
+        padding: 10px 20px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: none;
+        background-color: #ff6b81;
+        color: #fff;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    .form button:hover {
+        background-color: #ff4757;
+    }
+</style>
+</head>
+<body>
+<header>
+    <h1>⚽ Rayane's Soccer Stats ⚡</h1>
+</header>
+
+<div class="container">
+    <div class="form">
+        <input type="text" id="name" placeholder="Player Name">
+        <input type="number" id="goals" placeholder="Goals">
+        <input type="number" id="assists" placeholder="Assists">
+        <input type="number" id="matches" placeholder="Matches">
+        <input type="number" id="trophies" placeholder="Trophies">
+        <br>
+        <button onclick="addPlayer()">Add Player</button>
+    </div>
+
+    <div id="players"></div>
+</div>
+
+<footer>
+    Made with ⚡ by Rayane | Soccer Fanatic
+</footer>
+
+<script>
+function addPlayer() {
+    const name = document.getElementById('name').value.trim();
+    const goals = parseInt(document.getElementById('goals').value);
+    const assists = parseInt(document.getElementById('assists').value);
+    const matches = parseInt(document.getElementById('matches').value);
+    const trophies = parseInt(document.getElementById('trophies').value);
+
+    if(!name || isNaN(goals) || isNaN(assists) || isNaN(matches) || isNaN(trophies)){
+        alert("Fill all fields!");
+        return;
+    }
+
+    const container = document.getElementById('players');
+
+    const card = document.createElement('div');
+    card.className = 'player-card';
+    card.onclick = () => animateStats(card, goals, assists, matches, trophies);
+
+    card.innerHTML = `
+        <h2>${name}</h2>
+        <div class="stats">
+            <div class="stat" data-target="${goals}">Goals: 0</div>
+            <div class="stat" data-target="${assists}">Assists: 0</div>
+            <div class="stat" data-target="${matches}">Matches: 0</div>
+            <div class="stat" data-target="${trophies}">Trophies: 0</div>
+        </div>
+    `;
+
+    container.appendChild(card);
+
+    // Clear inputs
+    document.getElementById('name').value = '';
+    document.getElementById('goals').value = '';
+    document.getElementById('assists').value = '';
+    document.getElementById('matches').value = '';
+    document.getElementById('trophies').value = '';
+}
+
+function animateStats(card, goals, assists, matches, trophies) {
+    const stats = card.querySelectorAll('.stat');
+    const targets = [goals, assists, matches, trophies];
+
+    stats.forEach((stat, index) => {
+        let start = 0;
+        const end = targets[index];
+        const duration = 1500;
+        const increment = Math.ceil(end / (duration / 30));
+
+        stat.innerText = stat.innerText.split(':')[0] + ': 0';
+
+        const counter = setInterval(() => {
+            start += increment;
+            if(start >= end){
+                start = end;
+                clearInterval(counter);
+            }
+            stat.innerText = stat.innerText.split(':')[0] + ': ' + start;
+        }, 30);
+    });
+}
+</script>
+</body>
+</html>
